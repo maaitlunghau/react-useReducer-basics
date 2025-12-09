@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useReducer } from 'react';
 import './App.css';
 
 // useState
@@ -11,21 +11,51 @@ import './App.css';
 // 3. Reducer
 // 4. Dispatch
 
+// Init state
+const initState = 0;
+
+// Actions
+const UP_ACTION = "up"
+const DOWN_ACTION = "down"
+
+// Reducer
+const reducer = (state, action) => {
+  console.log("Reducer running....");
+
+  switch (action) {
+    case UP_ACTION:
+      return state + 1;
+    case DOWN_ACTION:
+      return state - 1;
+    default:
+      throw new Error('❌ Invalid action.')
+  }
+}
+
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [count, dispatch] = useReducer(reducer, initState);
 
   const handleUpCount = () => {
-    setCount(count + 1);
+    dispatch(UP_ACTION)
   }
 
   const handleDownCount = () => {
-    setCount(count - 1);
+    dispatch(DOWN_ACTION)
   }
 
   return (
     <div>
-      <h1>{count}</h1>
+      <h1
+        className={count === 0
+          ? ""
+          : count > 0
+            ? "positive"
+            : "negative"
+        }
+      >
+        {count}
+      </h1>
       <button onClick={handleDownCount}>
         Down
       </button>

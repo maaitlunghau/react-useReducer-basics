@@ -1,5 +1,6 @@
 import { useReducer } from 'react';
 import './App.css';
+import Practice from './practice';
 
 // useState
 // 1. Init state: 0
@@ -62,7 +63,11 @@ function App() {
       <button onClick={handleUpCount}>
         Up
       </button>
-    </div>
+
+      {/* Practice */}
+      <hr style={{ "marginTop": 50 }} />
+      <Practice />
+    </div >
   );
 }
 
